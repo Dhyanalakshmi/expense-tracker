@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>My Expenses</title></head>
+<body>
+    <h2>My Expenses</h2>
+    <p>Total Spent: ₹{{ total }}</p>
+    <a href="{% url 'add_expense' %}">Add Expense</a>
+    <ul>
+        {% for expense in expenses %}
+            <li>{{ expense.date }} - {{ expense.description }} - ₹{{ expense.amount }} ({{ expense.category }})</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
